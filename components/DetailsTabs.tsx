@@ -2,7 +2,11 @@
 
 import React, { useState } from "react";
 
-export const DetailsTabs: React.FC = () => {
+interface DetailsTabsProps {
+  rightSlot?: React.ReactNode;
+}
+
+export const DetailsTabs: React.FC<DetailsTabsProps> = ({ rightSlot }) => {
   const [activeTab, setActiveTab] = useState<number>(0);
 
   const tabs = ["The Details", "Fabric & Care", "Shipping"];
@@ -53,11 +57,10 @@ export const DetailsTabs: React.FC = () => {
     "Dedicated Customer Support",
   ];
 
-  return (
-    <section className="w-full py-8 sm:py-12 bg-white">
-      <div className="w-full max-w-[560px] sm:max-w-[580px] lg:max-w-[600px] mx-auto px-4">
-        {/* Tab Navigation Bar matching curvdlondonclothing.com */}
-        <div className="grid grid-cols-3 mb-6" role="tablist">
+  const tabsContent = (
+    <div className="w-full">
+      {/* Tab Navigation Bar matching curvdlondonclothing.com */}
+      <div className="grid grid-cols-3 mb-6" role="tablist">
           {tabs.map((tab, idx) => {
             const isActive = activeTab === idx;
             return (
@@ -236,6 +239,29 @@ export const DetailsTabs: React.FC = () => {
           </div>
         )}
       </div>
+  );
+
+  return (
+    <section className="w-full py-8 sm:py-14 bg-white">
+      {rightSlot ? (
+        <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-start justify-center">
+            {/* Left Column: The Details Tabs Section */}
+            <div className="w-full lg:col-span-6 xl:col-span-6 max-w-[620px] mx-auto lg:mx-0">
+              {tabsContent}
+            </div>
+
+            {/* Right Column: Large Showcase Video (Gymshark style) */}
+            <div className="w-full lg:col-span-6 xl:col-span-6 flex flex-col justify-start">
+              {rightSlot}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="w-full max-w-[560px] sm:max-w-[580px] lg:max-w-[600px] mx-auto px-4">
+          {tabsContent}
+        </div>
+      )}
     </section>
   );
 };

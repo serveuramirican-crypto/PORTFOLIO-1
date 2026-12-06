@@ -24,6 +24,7 @@ export const MetabolaeVideoReviews: React.FC<MetabolaeVideoReviewsProps> = ({
   const [isMuted, setIsMuted] = useState<{ [id: string]: boolean }>({
     "video-1": false,
     "video-2": false,
+    "video-3": false,
   });
 
   const videoRefs = useRef<{ [id: string]: HTMLVideoElement | null }>({});
@@ -31,7 +32,7 @@ export const MetabolaeVideoReviews: React.FC<MetabolaeVideoReviewsProps> = ({
   const defaultReviews: VideoReview[] = [
     {
       id: "video-1",
-      videoSrc: "/customer_videos/vsl_video_1.mp4",
+      videoSrc: "/customer_videos/video_1.mp4",
       alt: "Customer review video 1",
       title: "Lookbook Styling & Fit",
       author: "Emma R.",
@@ -40,12 +41,21 @@ export const MetabolaeVideoReviews: React.FC<MetabolaeVideoReviewsProps> = ({
     },
     {
       id: "video-2",
-      videoSrc: "/customer_videos/vsl_video_2.mp4",
+      videoSrc: "/customer_videos/video_2.mp4",
       alt: "Customer review video 2",
       title: "All Day Comfort & Elegance",
       author: "Chloe D.",
       role: "Verified Buyer",
       quote: "Hands down the most comfortable and stylish set I've ever owned. Love the print!",
+    },
+    {
+      id: "video-3",
+      videoSrc: "/customer_videos/video_3.mp4",
+      alt: "Customer review video 3",
+      title: "Perfect Tailoring & Length",
+      author: "Sophie T.",
+      role: "Verified Buyer",
+      quote: "The fit around the waist and length is spot on. Doesn't ride up and feels great all day!",
     },
   ];
 
@@ -93,8 +103,16 @@ export const MetabolaeVideoReviews: React.FC<MetabolaeVideoReviewsProps> = ({
         What our customers are saying:
       </h3>
 
-      {/* 2 Video Cards - Exactly matching the screenshot */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-[480px]">
+      {/* Video Card(s) - Responsive for 1, 2, or 3 videos */}
+      <div
+        className={
+          reviews.length === 1
+            ? "w-full"
+            : reviews.length === 2
+            ? "grid grid-cols-2 gap-3 sm:gap-4 max-w-[480px]"
+            : "grid grid-cols-3 gap-2 sm:gap-2.5"
+        }
+      >
         {reviews.map((rev) => {
           const isPlaying = playingId === rev.id;
 
@@ -102,7 +120,11 @@ export const MetabolaeVideoReviews: React.FC<MetabolaeVideoReviewsProps> = ({
             <div
               key={rev.id}
               onClick={() => handleTogglePlay(rev.id)}
-              className="group relative aspect-[9/15.5] rounded-xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-shadow bg-neutral-900 select-none"
+              className={`group relative overflow-hidden cursor-pointer bg-neutral-900 select-none ${
+                  reviews.length === 1
+                    ? "aspect-[9/14] lg:aspect-[3/4] rounded-2xl shadow-lg"
+                    : "aspect-[9/15.5] rounded-xl shadow-sm hover:shadow-md transition-shadow"
+                }`}
             >
               {/* Video Element */}
               <video

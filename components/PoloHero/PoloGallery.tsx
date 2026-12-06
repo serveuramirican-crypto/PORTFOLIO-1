@@ -79,60 +79,6 @@ export const PoloGallery: React.FC<PoloGalleryProps> = ({ images }) => {
           </div>
         </div>
 
-        {/* Floating Side Nav Controls */}
-        <div className="sticky top-1/2 -translate-y-1/2 z-20 float-left -ml-4 pl-4 flex flex-col items-center gap-3 opacity-0 group-hover/gallery:opacity-100 transition-opacity duration-300 pointer-events-auto">
-          <button
-            type="button"
-            onClick={() => window.scrollBy({ top: -350, behavior: "smooth" })}
-            className="w-9 h-9 flex items-center justify-center bg-white/95 hover:bg-white text-gray-700 rounded-full shadow-md border border-gray-100 transition-transform active:scale-90 cursor-pointer"
-            aria-label="Previous image"
-            title="Défiler vers le haut"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m18 15-6-6-6 6" />
-            </svg>
-          </button>
-
-          <div className="w-1.5 h-28 bg-gray-200/80 rounded-full relative overflow-hidden">
-            <div
-              className="absolute left-0 w-full bg-black rounded-full transition-all duration-150"
-              style={{ height: "40%", top: "10%" }}
-            />
-          </div>
-
-          <button
-            type="button"
-            onClick={() => window.scrollBy({ top: 350, behavior: "smooth" })}
-            className="w-9 h-9 flex items-center justify-center bg-white/95 hover:bg-white text-gray-700 rounded-full shadow-md border border-gray-100 transition-transform active:scale-90 cursor-pointer"
-            aria-label="Next image"
-            title="Défiler vers le bas pour voir toutes les photos"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </button>
-        </div>
-
         {/* 2×2 Desktop Image Grid */}
         <div className="grid grid-cols-2 gap-1">
           {images.map((img, idx) => {
