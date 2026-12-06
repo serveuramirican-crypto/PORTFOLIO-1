@@ -2,22 +2,22 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Search, ShoppingBag, Menu, X, ChevronDown } from "lucide-react";
 import { useCart } from "./CartContext";
 
 export const Header: React.FC = () => {
+  const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [currency] = useState("USD $");
   const { totalItems, openCart } = useCart();
 
   const navLinks = [
-    { title: "Sherpa-Fur Leggings", href: "/products/sherpa-fur-leggings-toasty-warm-figure-shaping" },
-    { title: "Everyday Stretch Pants", href: "/products/performance-work-trousers" },
-    { title: "Everyday Stretch Capris", href: "/products/comfort-stretch-smart-capri-pants-high-rise-all-day-comfort", active: true },
-    { title: "Shop All", href: "/collections/all" },
-    { title: "Order Tracking", href: "/apps/17TRACK" },
-    { title: "Help Center", href: "/pages/help-center" },
+    { title: "Ultralight Puffer Jacket", href: "/pdp-3" },
+    { title: "Puffer Jacket - Stone Taupe", href: "/pdp-6" },
+    { title: "Ensemble Pyjama Floral", href: "/pdp-7" },
+    { title: "Printed Kaftan Dress", href: "/pdp-8" },
   ];
 
   return (
@@ -82,7 +82,7 @@ export const Header: React.FC = () => {
               key={link.title}
               href={link.href}
               className={`text-[13px] tracking-wide transition-colors ${
-                link.active
+                pathname === link.href
                   ? "text-black font-semibold border-b border-black pb-0.5"
                   : "text-gray-700 hover:text-black font-medium"
               }`}
@@ -121,7 +121,7 @@ export const Header: React.FC = () => {
                   href={link.href}
                   onClick={() => setDrawerOpen(false)}
                   className={`block px-3 py-2.5 rounded-md text-sm font-medium transition ${
-                    link.active
+                    pathname === link.href
                       ? "text-black bg-gray-50 font-semibold"
                       : "text-gray-700 hover:text-black hover:bg-gray-50"
                   }`}
